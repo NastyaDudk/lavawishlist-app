@@ -140,20 +140,24 @@ export async function loader({
 
 export default function Index() {
 
-  const {
-    shop,
-    limitHits,
-    isPro,
-    cancellationScheduled,
-    cancellationDate,
-    proStartedAt,
-  } = useLoaderData<{
+const {
+  shop,
+  limitHits,
+  isPro,
+  cancellationScheduled,
+  cancellationDate,
+  proStartedAt,
+  currentPeriodEnd,
+  billingInterval,
+} = useLoaderData<{
     shop: string;
     limitHits: number;
     isPro: boolean;
     cancellationScheduled: boolean;
     cancellationDate: string | null;
     proStartedAt: string | null;
+    currentPeriodEnd: string | null;
+    billingInterval: string | null;
   }>();
 
 
@@ -281,6 +285,19 @@ export default function Index() {
       initialTimer.isTrial
     );
 
+    const [currentTime, setCurrentTime] =
+  useState(Date.now());
+
+useEffect(() => {
+  const interval = window.setInterval(() => {
+    setCurrentTime(Date.now());
+  }, 1000);
+
+  return () => {
+    window.clearInterval(interval);
+  };
+}, []);
+
 
   /* =======================================================
      TIMER
@@ -343,6 +360,51 @@ export default function Index() {
     proStartedAt,
   ]);
 
+/* =======================================================
+   CANCELLATION AVAILABILITY
+======================================================= */
+
+const TRIAL_DURATION =
+  3 * 24 * 60 * 60 * 1000;
+
+const CANCELLATION_WINDOW =
+  24 * 60 * 60 * 1000;
+
+const trialEndTime = proStartedAt
+  ? new Date(proStartedAt).getTime() + TRIAL_DURATION
+  : null;
+
+const isInsideTrial =
+  isPro &&
+  trialEndTime !== null &&
+  currentTime < trialEndTime;
+
+const renewalEndTime = currentPeriodEnd
+  ? new Date(currentPeriodEnd).getTime()
+  : null;
+
+const cancellationWindowStart =
+  renewalEndTime !== null
+    ? renewalEndTime - CANCELLATION_WINDOW
+    : null;
+
+const isInsideCancellationWindow =
+  isPro &&
+  !isInsideTrial &&
+  renewalEndTime !== null &&
+  cancellationWindowStart !== null &&
+  currentTime >= cancellationWindowStart &&
+  currentTime < renewalEndTime;
+
+const canCancelPro =
+  isInsideTrial || isInsideCancellationWindow;
+
+const billingPeriodLabel =
+  billingInterval === "ANNUAL"
+    ? "annual"
+    : billingInterval === "EVERY_30_DAYS"
+      ? "monthly"
+      : "current";
 
   /* =======================================================
      SHOP NAME
@@ -838,197 +900,173 @@ export default function Index() {
                             CANCELLATION
                         ================================================= */}
 
-                        {cancellationScheduled ? (
+{cancellationScheduled ? (
 
-                          <div className="cancelled-note">
+  <div className="cancelled-note">
 
-                            <Text as="p">
-                              Subscription cancelled
-                            </Text>
+    <Text as="p">
+      Subscription cancelled
+    </Text>
 
+    <Text as="p" tone="subdued">
+      Your Pro plan remains active{" "}
+      {formattedCancellationDate
+        ? `until ${formattedCancellationDate}.`
+        : "until the end of your current billing period."}
+      {" "}
+      You will not be charged again after this period.
+    </Text>
 
-                            <Text
-                              as="p"
-                              tone="subdued"
-                            >
+  </div>
 
-                              Your Pro plan remains
-                              active{" "}
+) : canCancelPro ? (
 
-                              {formattedCancellationDate
-                                ? `until ${formattedCancellationDate}.`
-                                : "until the end of your current billing period."}
+  <BlockStack gap="200">
 
-                              {" "}
+    <div className="cancel-button-layer">
 
-                              You will not be charged
-                              again after this period.
+      <a
+        href="#cancel-warning"
+        className="cancel-subscription-link"
+      >
+        Cancel subscription
+      </a>
 
-                            </Text>
+    </div>
 
-                          </div>
+    <div
+      id="cancel-warning"
+      className="cancel-warning"
+      role="alert"
+    >
 
-                        ) : isTrial ? (
+      <div className="cancel-warning-title">
+        Cancel your Pro subscription?
+      </div>
 
-                          /*
-                           * DURING THE 3-DAY TRIAL
-                           *
-                           * Cancellation is available.
-                           */
+      {isInsideTrial ? (
 
-                          <BlockStack gap="200">
+        <>
+          <div className="cancel-warning-text">
+            You can cancel your Pro subscription at any time
+            during your <strong>3-day free trial</strong>.
+          </div>
 
-                            <div className="cancel-button-layer">
+          <div className="cancel-warning-text">
+            If you cancel during the trial, you will not be
+            charged for the Pro subscription.
+          </div>
+        </>
 
-                              <a
-                                href="#cancel-warning"
-                                className="cancel-subscription-link"
-                              >
-                                Cancel subscription
-                              </a>
+      ) : (
 
-                            </div>
+        <>
+          <div className="cancel-warning-text">
+            Your current billing period is active.
+            You can cancel your subscription before your next
+            renewal.
+          </div>
 
+          <div className="cancel-warning-text">
+            This cancellation window is available during the
+            <strong> 24 hours before your next {
+              billingInterval === "ANNUAL"
+                ? "annual renewal"
+                : "monthly renewal"
+            }</strong>.
+          </div>
+        </>
 
-                            <div
-                              id="cancel-warning"
-                              className="cancel-warning"
-                              role="alert"
-                            >
+      )}
 
-                              <div className="cancel-warning-title">
-                                Cancel your Pro subscription?
-                              </div>
+      <div className="cancel-warning-text">
+        If you cancel, your Pro subscription will not renew.
+        Any billing adjustments, credits, refunds, or prorated
+        charges are handled by Shopify according to its billing
+        policies.
+      </div>
 
+      <div className="cancel-warning-text">
+        If you switch to the Free Plan, your account will use
+        the Free Plan limits, including{" "}
+        <strong>20 wishlist saves per month.</strong>
+      </div>
 
-                              <div className="cancel-warning-text">
-                                You can cancel your Pro subscription at any
-                                time during your{" "}
-                                <strong>
-                                  3-day free trial
-                                </strong>{" "}
-                                if you decide that Lava Favorites is not right
-                                for your store.
-                              </div>
+      <div className="cancel-warning-actions">
 
+        <a
+          href="#plans"
+          className="keep-pro-btn"
+        >
+          Keep Pro
+        </a>
 
-                              <div className="cancel-warning-text">
-                                If you cancel during the trial, you will not be
-                                charged for the Pro subscription.
-                              </div>
+        <a
+          href={freePlanUrl}
+          target="_top"
+          className="confirm-cancel-btn"
+        >
+          Cancel Pro
+        </a>
 
+      </div>
 
-                              <div className="cancel-warning-text">
-                                If you enjoy Pro and continue using it after
-                                the trial, your subscription will continue
-                                according to the billing plan you selected
-                                in Shopify.
-                              </div>
+    </div>
 
+  </BlockStack>
 
-                              <div className="cancel-warning-text">
-                                After the free trial ends, the cancellation
-                                option will become available again{" "}
-                                <strong>
-                                  24 hours before your next renewal
-                                </strong>
-                                , giving you the opportunity to cancel before
-                                the next billing period if the previous month
-                                was not useful for your store.
-                              </div>
+) : (
 
+  <BlockStack gap="200">
 
-                              <div className="cancel-warning-text">
-                                Any billing adjustments, credits, refunds,
-                                or prorated charges are handled by Shopify
-                                according to its billing policies.
-                              </div>
+    <div className="cancel-button-layer">
 
+      <span
+        className="cancel-subscription-link cancel-disabled"
+        aria-disabled="true"
+      >
+        Cancel subscription
+      </span>
 
-                              <div className="cancel-warning-text">
-                                If you switch to the Free Plan, your account
-                                will use the Free Plan limits, including{" "}
-                                <strong>
-                                  20 wishlist saves per month.
-                                </strong>
-                              </div>
+    </div>
 
+    <div className="cancel-unavailable-note">
 
-                              <div className="cancel-warning-actions">
+      <div className="cancel-unavailable-title">
+        Cancellation is currently unavailable
+      </div>
 
-                                <a
-                                  href="#plans"
-                                  className="keep-pro-btn"
-                                >
-                                  Keep Pro
-                                </a>
+      {isInsideTrial ? (
 
+        <div className="cancel-unavailable-text">
+          Your free trial is active.
+        </div>
 
-                                <a
-                                  href={freePlanUrl}
-                                  target="_top"
-                                  className="confirm-cancel-btn"
-                                >
-                                  Cancel Pro
-                                </a>
+      ) : (
 
-                              </div>
+        <>
+          <div className="cancel-unavailable-text">
+            Your current Pro billing period is active.
+          </div>
 
-                            </div>
+          <div className="cancel-unavailable-text">
+            The cancellation option will become available
+            again <strong>24 hours before your next {
+              billingInterval === "ANNUAL"
+                ? "annual renewal"
+                : "monthly renewal"
+            }</strong>.
+          </div>
+        </>
 
-                          </BlockStack>
+      )}
 
-                        ) : (
+    </div>
 
-                          /*
-                           * AFTER THE 3-DAY TRIAL
-                           *
-                           * The real Shopify renewal date is not yet
-                           * available in this loader, so cancellation
-                           * remains disabled here.
-                           */
+  </BlockStack>
 
-                          <BlockStack gap="200">
+)}
 
-                            <div className="cancel-button-layer">
-
-                              <span
-                                className="cancel-subscription-link cancel-disabled"
-                                aria-disabled="true"
-                              >
-                                Cancel subscription
-                              </span>
-
-                            </div>
-
-
-                            <div className="cancel-unavailable-note">
-
-                              <div className="cancel-unavailable-title">
-                                Cancellation is currently unavailable
-                              </div>
-
-
-                              <div className="cancel-unavailable-text">
-                                Your 3-day free trial has ended and your Pro
-                                subscription is currently active.
-                              </div>
-
-
-                              <div className="cancel-unavailable-text">
-                                The cancellation option will become available{" "}
-                                <strong>
-                                  24 hours before your next renewal
-                                </strong>
-                                , so you can cancel if the previous billing
-                                period was not useful for your store.
-                              </div>
-
-                            </div>
-
-                          </BlockStack>
-
-                        )}
 
                       </BlockStack>
 
