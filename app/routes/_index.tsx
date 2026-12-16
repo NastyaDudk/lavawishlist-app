@@ -23,72 +23,116 @@ import { authenticate } from "../shopify.server";
    LOADER
 ========================================================= */
 
+
 export async function loader({
   request,
 }: LoaderFunctionArgs) {
-
-  const { session } =
+  const { admin, session } =
     await authenticate.admin(request);
 
-  const stats =
-    await prisma.shopStats.findUnique({
-      where: {
-        shop: session.shop,
-      },
-    });
+  const stats = await prisma.shopStats.findUnique({
+    where: {
+      shop: session.shop,
+    },
+  });
 
-  const isPro =
-    stats?.isPro ?? false;
+  let currentPeriodEnd =
+    stats?.currentPeriodEnd?.toISOString() ?? null;
 
-  console.log(
-    "SHOP:",
-    session.shop
-  );
+  let billingInterval =
+    stats?.billingInterval ?? null;
 
-  console.log(
-    "SHOP STATS:",
-    stats
-  );
+  try {
+    const response = await admin.graphql(`
+      query ActiveAppSubscriptions {
+        appInstallation {
+          activeSubscriptions {
+            id
+            name
+            status
+            currentPeriodEnd
+            lineItems {
+              plan {
+                pricingDetails {
+                  ... on AppRecurringPricing {
+                    interval
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    `);
 
-  console.log(
-    "IS PRO:",
-    isPro
-  );
+    const result = (await response.json()) as {
+      data?: {
+        appInstallation?: {
+          activeSubscriptions?: Array<{
+            status: string;
+            currentPeriodEnd: string | null;
+            lineItems?: Array<{
+              plan?: {
+                pricingDetails?: {
+                  interval?: string;
+                };
+              };
+            }>;
+          }>;
+        };
+      };
+      errors?: unknown;
+    };
 
-  console.log(
-    "🔥 TIMER DATA:",
-    {
-      isPro,
-      proStartedAt:
-        stats?.proStartedAt
-          ? stats.proStartedAt.toISOString()
-          : null,
+    if (result.errors) {
+      console.error(
+        "Shopify subscription GraphQL errors:",
+        result.errors
+      );
+    } else {
+      const subscriptions =
+        result.data?.appInstallation?.activeSubscriptions ?? [];
+
+      const activeSubscription =
+        subscriptions.find(
+          (subscription) =>
+            subscription.status === "ACTIVE"
+        );
+
+      if (activeSubscription) {
+        currentPeriodEnd =
+          activeSubscription.currentPeriodEnd ?? null;
+
+        billingInterval =
+          activeSubscription.lineItems?.[0]
+            ?.plan?.pricingDetails?.interval ?? null;
+      }
     }
-  );
+  } catch (error) {
+    console.error(
+      "Failed to fetch Shopify subscription:",
+      error
+    );
+  }
 
   return {
     shop: session.shop,
-
-    limitHits:
-      stats?.limitHits ?? 0,
-
-    isPro,
+    limitHits: stats?.limitHits ?? 0,
+    isPro: stats?.isPro ?? false,
 
     cancellationScheduled:
       stats?.cancellationScheduled ?? false,
 
     cancellationDate:
-      stats?.cancellationDate
-        ? stats.cancellationDate.toISOString()
-        : null,
+      stats?.cancellationDate?.toISOString() ?? null,
 
     proStartedAt:
-      stats?.proStartedAt
-        ? stats.proStartedAt.toISOString()
-        : null,
+      stats?.proStartedAt?.toISOString() ?? null,
+
+    currentPeriodEnd,
+    billingInterval,
   };
 }
-
 
 /* =========================================================
    INDEX
