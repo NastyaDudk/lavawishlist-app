@@ -10,7 +10,10 @@ import {
   Link,
 } from "@shopify/polaris";
 
-import { useLoaderData } from "react-router";
+import {
+  useLoaderData,
+  useRevalidator,
+} from "react-router";
 import { useEffect, useState } from "react";
 
 import type { LoaderFunctionArgs } from "@remix-run/node";
@@ -36,11 +39,8 @@ export async function loader({
     },
   });
 
-  let currentPeriodEnd =
-    stats?.currentPeriodEnd?.toISOString() ?? null;
-
-  let billingInterval =
-    stats?.billingInterval ?? null;
+let currentPeriodEnd = null;
+let billingInterval = null;
 
   try {
     const response = await admin.graphql(`
@@ -160,7 +160,29 @@ const {
     billingInterval: string | null;
   }>();
 
+    const { revalidate } = useRevalidator();
 
+useEffect(() => {
+  const refreshSubscription = () => {
+    if (document.visibilityState === "visible") {
+      revalidate();
+    }
+  };
+
+  const interval = window.setInterval(
+    refreshSubscription,
+    60 * 1000
+  );
+
+  window.addEventListener("focus", refreshSubscription);
+  document.addEventListener("visibilitychange", refreshSubscription);
+
+  return () => {
+    window.clearInterval(interval);
+    window.removeEventListener("focus", refreshSubscription);
+    document.removeEventListener("visibilitychange", refreshSubscription);
+  };
+}, [revalidate]);
   /* =======================================================
      TIMER STATE
   ======================================================= */
@@ -399,12 +421,6 @@ const isInsideCancellationWindow =
 const canCancelPro =
   isInsideTrial || isInsideCancellationWindow;
 
-const billingPeriodLabel =
-  billingInterval === "ANNUAL"
-    ? "annual"
-    : billingInterval === "EVERY_30_DAYS"
-      ? "monthly"
-      : "current";
 
   /* =======================================================
      SHOP NAME
@@ -801,7 +817,7 @@ const billingPeriodLabel =
                       as="h2"
                       variant="heading2xl"
                     >
-                      $9.99/month
+                      $5.99/month
                     </Text>
 
 
