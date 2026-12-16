@@ -1409,7 +1409,7 @@ const formattedNextBillingDate = currentPeriodEnd
             >
 
               <Link
-                url="/privacy"
+                url="/privacy-policy"
                 removeUnderline
               >
                 Privacy Policy

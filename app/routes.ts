@@ -26,8 +26,8 @@ export default [
   file: "routes/app.pricing.ts",
 },
   {
-    path: "/privacy",
-    file: "routes/privacy.tsx",
+    path: "/privacy-policy",
+    file: "routes/privacy-policy.tsx",
   },
 
   {
