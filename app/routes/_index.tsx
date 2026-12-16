@@ -463,6 +463,21 @@ const canCancelPro =
         )
       : null;
 
+      const formattedProStartedAt = proStartedAt
+  ? new Date(proStartedAt).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
+  : null;
+
+const formattedNextBillingDate = currentPeriodEnd
+  ? new Date(currentPeriodEnd).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
+  : null;
 
   /* =======================================================
      PAGE
@@ -869,6 +884,35 @@ const canCancelPro =
                     {isPro ? (
 
                       <BlockStack gap="300">
+
+
+                        <div className="subscription-dates">
+
+  {formattedProStartedAt && (
+    <div className="subscription-date-row">
+      <Text as="span" tone="subdued">
+        Subscription started
+      </Text>
+
+      <Text as="span" fontWeight="semibold">
+        {formattedProStartedAt}
+      </Text>
+    </div>
+  )}
+
+  {formattedNextBillingDate && (
+    <div className="subscription-date-row">
+      <Text as="span" tone="subdued">
+        Next billing date
+      </Text>
+
+      <Text as="span" fontWeight="semibold">
+        {formattedNextBillingDate}
+      </Text>
+    </div>
+  )}
+
+</div>
 
 
                         <Button
@@ -2010,6 +2054,24 @@ const canCancelPro =
               }
 
             }
+
+            .subscription-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 8px;
+  background: #fff;
+  border: 1px solid #eadde3;
+  border-radius: 12px;
+}
+
+.subscription-date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
 
           `}</style>
 
