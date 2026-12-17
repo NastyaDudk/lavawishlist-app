@@ -99,9 +99,18 @@ export default function FAQ() {
           <h2 style={question}>Need help?</h2>
           <p style={answer}>
             Contact us anytime at{" "}
-            <strong style={{ color: "#ff5a2f" }}>
-              support@lavawishlist.com
-            </strong>
+             <a
+  href="mailto:support@lavawishlist.com"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    color: "#ff5a2f",
+    fontWeight: 700,
+    textDecoration: "none",
+  }}
+>
+  support@lavawishlist.com
+</a>
           </p>
         </div>
       </div>

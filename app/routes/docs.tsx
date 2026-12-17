@@ -87,9 +87,18 @@ export default function Docs() {
         <div style={card}>
           <h2 style={section}>Support</h2>
           <p style={text}>
-            <strong style={{ color: "#ff5a2f" }}>
-              support@lavawishlist.com
-            </strong>
+             <a
+  href="mailto:support@lavawishlist.com"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    color: "#ff5a2f",
+    fontWeight: 700,
+    textDecoration: "none",
+  }}
+>
+  support@lavawishlist.com
+</a>
           </p>
         </div>
             </div>

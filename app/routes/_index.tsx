@@ -7,8 +7,9 @@ import {
   InlineStack,
   Badge,
   Button,
-  Link,
 } from "@shopify/polaris";
+
+import FooterNav from "../components/FooterNav";
 
 import {
   useLoaderData,
@@ -1401,40 +1402,6 @@ const formattedNextBillingDate = currentPeriodEnd
               FOOTER
           ================================================= */}
 
-          <div className="footer">
-
-            <InlineStack
-              gap="500"
-              align="center"
-            >
-
-              <Link
-                url="/privacy-policy"
-                removeUnderline
-              >
-                Privacy Policy
-              </Link>
-
-
-              <Link
-                url="/faq"
-                removeUnderline
-              >
-                FAQ
-              </Link>
-
-
-              <Link
-                url="/docs"
-                removeUnderline
-              >
-                Documentation
-              </Link>
-
-            </InlineStack>
-
-          </div>
-
 
           {/* =================================================
               STYLES
@@ -2080,6 +2047,7 @@ const formattedNextBillingDate = currentPeriodEnd
 
       </Page>
 
+  <FooterNav />
     </>
 
   );
