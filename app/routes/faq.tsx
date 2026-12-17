@@ -1,3 +1,5 @@
+import FooterNav from "../components/FooterNav";
+
 export default function FAQ() {
   return (
     <div
@@ -103,9 +105,12 @@ export default function FAQ() {
           </p>
         </div>
       </div>
-    </div>
-  );
-}
+
+            <FooterNav />
+          </div>
+        );
+      }
+
 
 const card = {
   background: "#ffffff",

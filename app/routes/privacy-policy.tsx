@@ -1,3 +1,5 @@
+import FooterNav from "../components/FooterNav";
+
 export default function Privacy() {
   const hero = {
     textAlign: "center" as const,
@@ -540,16 +542,18 @@ export default function Privacy() {
             <strong>
               Email:
             </strong>{" "}
-            <a
-              href="mailto:support@lavawishlist.com"
-              style={{
-                color: "#ff5a2f",
-                fontWeight: 700,
-                textDecoration: "none",
-              }}
-            >
-              support@lavawishlist.com
-            </a>
+           <a
+  href="mailto:support@lavawishlist.com"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    color: "#ff5a2f",
+    fontWeight: 700,
+    textDecoration: "none",
+  }}
+>
+  support@lavawishlist.com
+</a>
           </p>
 
           <p style={smallStyle}>
@@ -559,7 +563,9 @@ export default function Privacy() {
           </p>
         </div>
 
-      </div>
-    </div>
-  );
-}
+     </div>
+
+                 <FooterNav />
+               </div>
+             );
+           }

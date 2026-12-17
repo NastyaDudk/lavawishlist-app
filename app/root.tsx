@@ -1,5 +1,5 @@
 
-import "@shopify/polaris/build/esm/styles.css";
+import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
 import {
   Links,
   Meta,
@@ -24,6 +24,7 @@ export function meta() {
 
 export function links() {
   return [
+    { rel: "stylesheet", href: polarisStyles },
     { rel: "icon", type: "image/png", href: "/lavaicon.png" },
   ];
 }

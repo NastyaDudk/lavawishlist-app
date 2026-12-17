@@ -1,3 +1,5 @@
+import FooterNav from "../components/FooterNav";
+
 export default function Docs() {
   const card = {
     background: "#fff",
@@ -90,7 +92,9 @@ export default function Docs() {
             </strong>
           </p>
         </div>
-      </div>
+            </div>
+
+      <FooterNav />
     </div>
   );
 }
