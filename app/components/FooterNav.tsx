@@ -1,5 +1,5 @@
 
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 const links = [
   { label: "Privacy Policy", href: "/privacy-policy" },
@@ -9,23 +9,9 @@ const links = [
 
 export default function FooterNav() {
   const location = useLocation();
+  const navigate = useNavigate();
 
-  const currentPath =
-    location.pathname.replace(/\/$/, "") || "/";
-
-  const goHome = () => {
-    const url = new URL(window.location.href);
-
-    url.pathname = url.pathname.replace(
-      /\/(privacy-policy|faq|docs)\/?$/,
-      ""
-    );
-
-    url.search = "";
-    url.hash = "";
-
-    window.location.assign(url.toString());
-  };
+  const currentPath = location.pathname.replace(/\/$/, "") || "/";
 
   return (
     <footer
@@ -42,10 +28,10 @@ export default function FooterNav() {
     >
       {currentPath !== "/" && (
         <a
-          href="./"
+          href="/"
           onClick={(event) => {
             event.preventDefault();
-            goHome();
+            navigate("/", { replace: true });
           }}
           style={{
             color: "#1764bd",
