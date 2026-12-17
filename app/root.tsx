@@ -1,3 +1,4 @@
+
 import "@shopify/polaris/build/esm/styles.css";
 import {
   Links,
@@ -30,19 +31,17 @@ export function links() {
 export default function App() {
   return (
     <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-<head>
-  <meta charSet="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="shopify-debug" content="web-vitals" />
 
-  <meta name="shopify-debug" content="web-vitals" />
+        <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
 
-  <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
-
-  <Meta />
-  <Links />
-</head>
-
+        <Meta />
+        <Links />
+      </head>
 
       <body>
         <AppProvider i18n={enTranslations}>
