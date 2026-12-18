@@ -13,8 +13,8 @@ export default [
     file: "routes/app.tsx",
   },
   {
-    path: "/app/tuturial",
-    file: "routes/app.tuturial.tsx",
+    path: "/tuturial",
+    file: "routes/tuturial.tsx",
   },
   {
   path: "/webhooks/app_subscriptions_update",
