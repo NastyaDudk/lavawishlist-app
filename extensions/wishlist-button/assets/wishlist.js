@@ -1139,7 +1139,7 @@ header,
 
   /* ======================
    INIT
-====================== */
+  ====================== */
 
   function refreshWishlistUI() {
     injectHeader();
@@ -1147,16 +1147,10 @@ header,
     injectProductHeart();
   }
 
-  function initWishlist() {
+  document.addEventListener("DOMContentLoaded", () => {
     refreshWishlistUI();
     cleanupWishlist();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initWishlist, { once: true });
-  } else {
-    initWishlist();
-  }
+  });
 
   document.addEventListener("shopify:section:load", refreshWishlistUI);
   document.addEventListener("shopify:section:select", refreshWishlistUI);
