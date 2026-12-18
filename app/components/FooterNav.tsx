@@ -1,5 +1,5 @@
 
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 const links = [
   { label: "Home", href: "/" },
@@ -10,9 +10,14 @@ const links = [
 
 export default function FooterNav() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const currentPath =
     location.pathname.replace(/\/$/, "") || "/";
+
+  const goHome = () => {
+    navigate("/", { replace: true });
+  };
 
   return (
     <footer
@@ -29,20 +34,41 @@ export default function FooterNav() {
     >
       {links
         .filter((link) => link.href !== currentPath)
-        .map((link) => (
-          <Link
-            key={link.href}
-            to={link.href}
-            style={{
-              color: "#1764bd",
-              fontSize: "23px",
-              fontWeight: 500,
-              textDecoration: "none",
-            }}
-          >
-            {link.label}
-          </Link>
-        ))}
+        .map((link) =>
+          link.href === "/" ? (
+            <button
+              key={link.href}
+              type="button"
+              onClick={goHome}
+              style={{
+                color: "#1764bd",
+                fontSize: "23px",
+                fontWeight: 500,
+                textDecoration: "none",
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                padding: 0,
+                fontFamily: "inherit",
+              }}
+            >
+              {link.label}
+            </button>
+          ) : (
+            <Link
+              key={link.href}
+              to={link.href}
+              style={{
+                color: "#1764bd",
+                fontSize: "23px",
+                fontWeight: 500,
+                textDecoration: "none",
+              }}
+            >
+              {link.label}
+            </Link>
+          )
+        )}
     </footer>
   );
 }
