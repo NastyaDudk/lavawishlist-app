@@ -1,7 +1,8 @@
 
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation } from "react-router";
 
 const links = [
+  { label: "Home", href: "/" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "FAQ", href: "/faq" },
   { label: "Documentation", href: "/docs" },
@@ -9,8 +10,6 @@ const links = [
 
 export default function FooterNav() {
   const location = useLocation();
-  const navigate = useNavigate();
-
   const currentPath = location.pathname.replace(/\/$/, "") || "/";
 
   return (
@@ -26,24 +25,6 @@ export default function FooterNav() {
         fontFamily: "Inter, Arial, sans-serif",
       }}
     >
-      {currentPath !== "/" && (
-        <a
-          href="/"
-          onClick={(event) => {
-            event.preventDefault();
-            navigate("/", { replace: true });
-          }}
-          style={{
-            color: "#1764bd",
-            fontSize: "23px",
-            fontWeight: 500,
-            textDecoration: "none",
-          }}
-        >
-          Home
-        </a>
-      )}
-
       {links
         .filter((link) => link.href !== currentPath)
         .map((link) => (
