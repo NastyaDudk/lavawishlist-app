@@ -1,13 +1,13 @@
-export default [
 
+export default [
   {
     path: "/",
     file: "routes/_index.tsx",
   },
-{
-  path: "/auth/*",
-  file: "routes/auth.$.tsx",
-},
+  {
+    path: "/auth/*",
+    file: "routes/auth.$.tsx",
+  },
   {
     path: "/app",
     file: "routes/app.tsx",
@@ -17,40 +17,37 @@ export default [
     file: "routes/app.dashboard.tsx",
   },
   {
-  path: "/webhooks/app_subscriptions_update",
-  file: "routes/webhooks.app_subscriptions_update.ts",
+    path: "/webhooks/app_subscriptions_update",
+    file: "routes/webhooks.app_subscriptions_update.ts",
   },
-
-{
-  path: "/app/pricing",
-  file: "routes/app.pricing.ts",
-},
+  {
+    path: "/app/pricing",
+    file: "routes/app.pricing.ts",
+  },
   {
     path: "/privacy-policy",
     file: "routes/privacy-policy.tsx",
   },
-
   {
     path: "/faq",
     file: "routes/faq.tsx",
   },
-
   {
     path: "/docs",
     file: "routes/docs.tsx",
   },
-
+  {
+    path: "/tutorial",
+    file: "routes/tutorial.tsx",
+  },
   {
     path: "/api/wishlist",
     file: "routes/api.wishlist.ts",
   },
-
   {
     path: "/robots.txt",
     file: "routes/robots[.]txt.ts",
   },
-
-
   {
     path: "/webhooks/compliance",
     file: "routes/webhooks.compliance.tsx",

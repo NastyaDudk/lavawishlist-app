@@ -1,22 +1,13 @@
 
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 export default function FooterNav() {
-  const goHome = () => {
-    window.open(
-      "https://apps.shopify.com/lava-favorites-wishlist-app/install",
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
-
   const linkStyle: React.CSSProperties = {
     color: "#1764bd",
     fontSize: "23px",
     fontWeight: 500,
     textDecoration: "none",
     fontFamily: "Inter, Arial, sans-serif",
-    cursor: "pointer",
   };
 
   return (
@@ -32,15 +23,17 @@ export default function FooterNav() {
       }}
     >
       <a
-        href="https://apps.shopify.com/lava-favorites-wishlist-app/install"
-        onClick={(event) => {
-          event.preventDefault();
-          goHome();
-        }}
+        href="https://apps.shopify.com/lava-favorites-wishlist-app"
+        target="_blank"
+        rel="noopener noreferrer"
         style={linkStyle}
       >
         Home
       </a>
+
+      <Link to="/tutorial" style={linkStyle}>
+        Tutorial
+      </Link>
 
       <Link to="/privacy-policy" style={linkStyle}>
         Privacy Policy
