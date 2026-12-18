@@ -14,14 +14,19 @@ export default function FooterNav() {
   const currentPath =
     location.pathname.replace(/\/$/, "") || "/";
 
-  const params = new URLSearchParams(location.search);
-  const shop = params.get("shop") || "";
-  const store = shop.replace(".myshopify.com", "");
+const params = new URLSearchParams(location.search);
+const shop = params.get("shop") || "";
+const store = shop.replace(".myshopify.com", "");
 
-  const goHome = () => {
-    window.top!.location.href =
-      `https://admin.shopify.com/store/${store}/apps/wishlist-pro-36`;
-  };
+const goHome = () => {
+  if (!store) {
+    console.error("Shop store slug is missing");
+    return;
+  }
+
+  window.top!.location.href =
+    `https://admin.shopify.com/store/${store}/apps/wishlist-pro-36`;
+};
 
   return (
     <footer
