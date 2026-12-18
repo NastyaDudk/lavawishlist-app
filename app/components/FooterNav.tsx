@@ -1,23 +1,31 @@
 
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation } from "react-router";
 
 const links = [
-  { label: "Home", href: "/" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Documentation", href: "/docs" },
+  {
+    label: "Home",
+    href: "https://apps.shopify.com/lava-favorites-wishlist-app",
+    external: true,
+  },
+  {
+    label: "Privacy Policy",
+    href: "/privacy-policy",
+  },
+  {
+    label: "FAQ",
+    href: "/faq",
+  },
+  {
+    label: "Documentation",
+    href: "/docs",
+  },
 ];
 
 export default function FooterNav() {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const currentPath =
     location.pathname.replace(/\/$/, "") || "/";
-
-  const goHome = () => {
-    navigate("/", { replace: true });
-  };
 
   return (
     <footer
@@ -32,43 +40,37 @@ export default function FooterNav() {
         fontFamily: "Inter, Arial, sans-serif",
       }}
     >
-      {links
-        .filter((link) => link.href !== currentPath)
-        .map((link) =>
-          link.href === "/" ? (
-            <button
-              key={link.href}
-              type="button"
-              onClick={goHome}
-              style={{
-                color: "#1764bd",
-                fontSize: "23px",
-                fontWeight: 500,
-                textDecoration: "none",
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                padding: 0,
-                fontFamily: "inherit",
-              }}
-            >
-              {link.label}
-            </button>
-          ) : (
-            <Link
-              key={link.href}
-              to={link.href}
-              style={{
-                color: "#1764bd",
-                fontSize: "23px",
-                fontWeight: 500,
-                textDecoration: "none",
-              }}
-            >
-              {link.label}
-            </Link>
-          )
-        )}
+      {links.map((link) =>
+        link.external ? (
+          <a
+            key={link.label}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              color: "#1764bd",
+              fontSize: "23px",
+              fontWeight: 500,
+              textDecoration: "none",
+            }}
+          >
+            {link.label}
+          </a>
+        ) : link.href !== currentPath ? (
+          <Link
+            key={link.href}
+            to={link.href}
+            style={{
+              color: "#1764bd",
+              fontSize: "23px",
+              fontWeight: 500,
+              textDecoration: "none",
+            }}
+          >
+            {link.label}
+          </Link>
+        ) : null
+      )}
     </footer>
   );
 }
