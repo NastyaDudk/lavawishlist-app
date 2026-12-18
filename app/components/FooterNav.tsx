@@ -1,5 +1,5 @@
 
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation } from "react-router";
 
 const links = [
   { label: "Home", href: "/" },
@@ -10,13 +10,17 @@ const links = [
 
 export default function FooterNav() {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const currentPath =
     location.pathname.replace(/\/$/, "") || "/";
 
+  const params = new URLSearchParams(location.search);
+  const shop = params.get("shop") || "";
+  const store = shop.replace(".myshopify.com", "");
+
   const goHome = () => {
-    navigate("/", { replace: true });
+    window.top!.location.href =
+      `https://admin.shopify.com/store/${store}/apps/wishlist-pro-36`;
   };
 
   return (
@@ -38,7 +42,7 @@ export default function FooterNav() {
           link.href === "/" ? (
             <a
               key={link.href}
-              href="/"
+              href="#home"
               onClick={(event) => {
                 event.preventDefault();
                 goHome();
