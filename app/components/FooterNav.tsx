@@ -14,19 +14,10 @@ export default function FooterNav() {
   const currentPath =
     location.pathname.replace(/\/$/, "") || "/";
 
-const params = new URLSearchParams(location.search);
-const shop = params.get("shop") || "";
-const store = shop.replace(".myshopify.com", "");
-
-const goHome = () => {
-  if (!store) {
-    console.error("Shop store slug is missing");
-    return;
-  }
-
-  window.top!.location.href =
-    `https://admin.shopify.com/store/${store}/apps/wishlist-pro-36`;
-};
+  const goHome = () => {
+    window.top!.location.href =
+      "https://admin.shopify.com/store/davladimi/apps/wishlist-pro-36";
+  };
 
   return (
     <footer
@@ -47,7 +38,7 @@ const goHome = () => {
           link.href === "/" ? (
             <a
               key={link.href}
-              href="#home"
+              href="https://admin.shopify.com/store/davladimi/apps/wishlist-pro-36"
               onClick={(event) => {
                 event.preventDefault();
                 goHome();
