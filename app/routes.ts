@@ -1,46 +1,78 @@
-
-import {
-  type RouteConfig,
-  route,
-  layout,
-  index,
-} from "@react-router/dev/routes";
-
 export default [
-  route("auth/*", "routes/auth.$.tsx"),
 
-  // Shopify embedded application layout
-  layout("routes/app.tsx", [
-    // Main Home page
-    index("routes/_index.tsx"),
+  {
+    path: "/",
+    file: "routes/_index.tsx",
+  },
+{
+  path: "/auth/*",
+  file: "routes/auth.$.tsx",
+},
+  {
+    path: "/app",
+    file: "routes/app.tsx",
+  },
+  {
+    path: "/app/dashboard",
+    file: "routes/app.dashboard.tsx",
+  },
+  {
+  path: "/webhooks/app_subscriptions_update",
+  file: "routes/webhooks.app_subscriptions_update.ts",
+  },
 
-    // Embedded app pages
-    route("faq", "routes/faq.tsx"),
-    route("docs", "routes/docs.tsx"),
+{
+  path: "/app/pricing",
+  file: "routes/app.pricing.ts",
+},
+  {
+    path: "/privacy-policy",
+    file: "routes/privacy-policy.tsx",
+  },
 
-    // Existing app routes
-    route("app/dashboard", "routes/app.dashboard.tsx"),
-    route("app/pricing", "routes/app.pricing.ts"),
-  ]),
+  {
+    path: "/faq",
+    file: "routes/faq.tsx",
+  },
 
-  // Public pages
-  route("privacy-policy", "routes/privacy-policy.tsx"),
+  {
+    path: "/docs",
+    file: "routes/docs.tsx",
+  },
 
-  // API
-  route("api/wishlist", "routes/api.wishlist.ts"),
+  {
+    path: "/api/wishlist",
+    file: "routes/api.wishlist.ts",
+  },
 
-  // Webhooks
-  route(
-    "webhooks/app_subscriptions_update",
-    "routes/webhooks.app_subscriptions_update.ts"
-  ),
-  route("webhooks/compliance", "routes/webhooks.compliance.tsx"),
-  route("webhooks/app/uninstalled", "routes/webhooks.app.uninstalled.tsx"),
-  route("webhooks/app/scopes_update", "routes/webhooks.app.scopes_update.tsx"),
-  route("webhooks/customers/data_request", "routes/webhooks.customers.data_request.tsx"),
-  route("webhooks/customers/redact", "routes/webhooks.customers.redact.tsx"),
-  route("webhooks/shop/redact", "routes/webhooks.shop.redact.tsx"),
+  {
+    path: "/robots.txt",
+    file: "routes/robots[.]txt.ts",
+  },
 
-  // Robots
-  route("robots.txt", "routes/robots[.]txt.ts"),
-] satisfies RouteConfig;
+
+  {
+    path: "/webhooks/compliance",
+    file: "routes/webhooks.compliance.tsx",
+  },
+  {
+    path: "/webhooks/app/uninstalled",
+    file: "routes/webhooks.app.uninstalled.tsx",
+  },
+  {
+    path: "/webhooks/app/scopes_update",
+    file: "routes/webhooks.app.scopes_update.tsx",
+  },
+  {
+    path: "/webhooks/customers/data_request",
+    file: "routes/webhooks.customers.data_request.tsx",
+  },
+  {
+    path: "/webhooks/customers/redact",
+    file: "routes/webhooks.customers.redact.tsx",
+  },
+  {
+    path: "/webhooks/shop/redact",
+    file: "routes/webhooks.shop.redact.tsx",
+  },
+];
