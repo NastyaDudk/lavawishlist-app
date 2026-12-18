@@ -1,31 +1,23 @@
 
-import { Link, useLocation } from "react-router";
-
-const links = [
-  {
-    label: "Home",
-    href: "https://apps.shopify.com/lava-favorites-wishlist-app",
-    external: true,
-  },
-  {
-    label: "Privacy Policy",
-    href: "/privacy-policy",
-  },
-  {
-    label: "FAQ",
-    href: "/faq",
-  },
-  {
-    label: "Documentation",
-    href: "/docs",
-  },
-];
+import { Link } from "react-router-dom";
 
 export default function FooterNav() {
-  const location = useLocation();
+  const goHome = () => {
+    window.open(
+      "https://apps.shopify.com/lava-favorites-wishlist-app/install",
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
 
-  const currentPath =
-    location.pathname.replace(/\/$/, "") || "/";
+  const linkStyle: React.CSSProperties = {
+    color: "#1764bd",
+    fontSize: "23px",
+    fontWeight: 500,
+    textDecoration: "none",
+    fontFamily: "Inter, Arial, sans-serif",
+    cursor: "pointer",
+  };
 
   return (
     <footer
@@ -36,41 +28,31 @@ export default function FooterNav() {
         flexWrap: "wrap",
         gap: "36px",
         padding: "32px 20px",
-        background: "#f1f2f4",
-        fontFamily: "Inter, Arial, sans-serif",
+        backgroundColor: "#f1f2f4",
       }}
     >
-      {links.map((link) =>
-        link.external ? (
-          <a
-            key={link.label}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              color: "#1764bd",
-              fontSize: "23px",
-              fontWeight: 500,
-              textDecoration: "none",
-            }}
-          >
-            {link.label}
-          </a>
-        ) : link.href !== currentPath ? (
-          <Link
-            key={link.href}
-            to={link.href}
-            style={{
-              color: "#1764bd",
-              fontSize: "23px",
-              fontWeight: 500,
-              textDecoration: "none",
-            }}
-          >
-            {link.label}
-          </Link>
-        ) : null
-      )}
+      <a
+        href="https://apps.shopify.com/lava-favorites-wishlist-app/install"
+        onClick={(event) => {
+          event.preventDefault();
+          goHome();
+        }}
+        style={linkStyle}
+      >
+        Home
+      </a>
+
+      <Link to="/privacy-policy" style={linkStyle}>
+        Privacy Policy
+      </Link>
+
+      <Link to="/faq" style={linkStyle}>
+        FAQ
+      </Link>
+
+      <Link to="/docs" style={linkStyle}>
+        Documentation
+      </Link>
     </footer>
   );
 }
