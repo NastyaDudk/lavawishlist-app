@@ -14,11 +14,6 @@ export default function FooterNav() {
   const currentPath =
     location.pathname.replace(/\/$/, "") || "/";
 
-  const goHome = () => {
-    window.top!.location.href =
-      "https://admin.shopify.com/store/davladimi/apps/wishlist-pro-36";
-  };
-
   return (
     <footer
       style={{
@@ -34,39 +29,20 @@ export default function FooterNav() {
     >
       {links
         .filter((link) => link.href !== currentPath)
-        .map((link) =>
-          link.href === "/" ? (
-            <a
-              key={link.href}
-              href="https://admin.shopify.com/store/davladimi/apps/wishlist-pro-36"
-              onClick={(event) => {
-                event.preventDefault();
-                goHome();
-              }}
-              style={{
-                color: "#1764bd",
-                fontSize: "23px",
-                fontWeight: 500,
-                textDecoration: "none",
-              }}
-            >
-              {link.label}
-            </a>
-          ) : (
-            <Link
-              key={link.href}
-              to={link.href}
-              style={{
-                color: "#1764bd",
-                fontSize: "23px",
-                fontWeight: 500,
-                textDecoration: "none",
-              }}
-            >
-              {link.label}
-            </Link>
-          )
-        )}
+        .map((link) => (
+          <Link
+            key={link.href}
+            to={link.href}
+            style={{
+              color: "#1764bd",
+              fontSize: "23px",
+              fontWeight: 500,
+              textDecoration: "none",
+            }}
+          >
+            {link.label}
+          </Link>
+        ))}
     </footer>
   );
 }
